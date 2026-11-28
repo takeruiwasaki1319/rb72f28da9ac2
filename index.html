@@ -118,6 +118,8 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
 .heart[aria-pressed="true"]{border-color:var(--t5);background:var(--t5s)}
 .heart:disabled{opacity:.6;cursor:default}
 .hmark{margin-right:4px;font-size:13px}
+.namebox{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--sub);margin-top:12px}
+.namebox input{font:inherit;font-size:16px;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);color:var(--ink);max-width:280px}
 .foot{color:var(--sub);font-size:12px;margin-top:28px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -141,7 +143,8 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}
   <header class="top">
     <div class="eyebrow">@takeru_iwasaki ・ インスタリール</div>
     <h1>リール台本 30テーマ</h1>
-    <p class="lead">1テーマを5つの型で書いた粗い台本です。全150本。各台本の「編集」から直接書き換えられます。ステータス（修正前・いわさき修正済み・しむら修正済み・撮影済み）は台本ごとに選べます。気に入った台本には❤️も付けられます（ステータスとは別）。保存すると全員の画面に反映されます（編集には合言葉が必要です）。</p>
+    <p class="lead">1テーマを5つの型で書いた粗い台本です。全150本。各台本の「編集」から直接書き換えられます。ステータス（修正前・いわさき修正済み・しむら修正済み・撮影済み）は台本ごとに選べます。気に入った台本には❤️も付けられます（ステータスとは別）。保存すると全員の画面に反映されます。</p>
+    <label class="namebox">あなたの名前（誰が直したか分かるように・任意）<input id="myname" maxlength="30" autocomplete="name" placeholder="例：しむら"></label>
     <p class="status" id="status" role="status">台本を読み込んでいます…</p>
 
     <details class="guide" id="guide">
@@ -178,7 +181,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}
 </div>
 
 
-<script src="config.js?v=1795883712"></script>
-<script src="app.js?v=1795883712"></script>
+<script src="config.js?v=1795884697"></script>
+<script src="app.js?v=1795884697"></script>
 </body>
 </html>

@@ -87,37 +87,6 @@ async function post(body){
   return r.json();
 }
 
-function askPass(){
-  return new Promise(resolve => {
-    const bg = document.createElement("div");
-    bg.className = "modal-bg";
-    bg.innerHTML = `<form class="modal" role="dialog" aria-modal="true" aria-labelledby="mh">
-      <h3 id="mh">編集の合言葉</h3>
-      <p>岩崎さんから聞いた合言葉を入れてください。この端末では次から聞かれません。</p>
-      <label>合言葉<input id="pass-in" name="pass" autocomplete="off" autocapitalize="off" required></label>
-      <label>名前（どこを誰が直したか分かるように）<input id="name-in" name="name" maxlength="30" value="${esc(store.get("reel_name"))}"></label>
-      <p class="err" hidden></p>
-      <div class="editor row" style="padding:0"><button class="cancel" type="button">やめる</button><button class="save" type="submit">OK</button></div>
-    </form>`;
-    document.body.appendChild(bg);
-    const f = bg.querySelector("form"), err = f.querySelector(".err"), btn = f.querySelector(".save");
-    f.querySelector("#pass-in").focus();
-    const close = v => { bg.remove(); resolve(v); };
-    f.querySelector(".cancel").addEventListener("click", () => close(false));
-    f.addEventListener("submit", async e => {
-      e.preventDefault();
-      const pass = f.querySelector("#pass-in").value.trim(), name = f.querySelector("#name-in").value.trim();
-      btn.disabled = true; btn.textContent = "確認中…"; err.hidden = true;
-      try {
-        const res = await post({ action: "check", pass });
-        if (res.ok) { store.set("reel_pass", pass); store.set("reel_name", name); close(true); return; }
-        err.textContent = "合言葉が違います。";
-      } catch(ex) { err.textContent = "確認できませんでした。通信を確かめてもう一度押してください。"; }
-      err.hidden = false; btn.disabled = false; btn.textContent = "OK";
-    });
-  });
-}
-
 function renderTheme(id){
   const idx = DATA.findIndex(d => d.id === id);
   if (idx < 0) { location.hash = ""; return renderHome(); }
@@ -136,18 +105,15 @@ function renderTheme(id){
     try { navigator.clipboard.writeText(text).then(ok, fallback); } catch(e) { fallback(); }
   }));
   app.querySelectorAll(".edit-btn").forEach(b => b.addEventListener("click", async () => {
-    if (!store.get("reel_pass") && !(await askPass())) return;
     editing = b.dataset.edit; renderTheme(id);
     const ta = document.getElementById("body-" + editing); if (ta) ta.focus();
   }));
   app.querySelectorAll("button[data-heart]").forEach(b => b.addEventListener("click", async () => {
     const t = th.types.find(x => x.key === b.dataset.heart), next = !t.heart;
-    if (!store.get("reel_pass") && !(await askPass())) return;
     b.disabled = true; b.textContent = next ? "❤️" : "🤍";
-    const send = () => post({ action: "heart", pass: store.get("reel_pass"), editor: store.get("reel_name"), key: t.key, heart: next });
+    const send = () => post({ action: "heart", editor: store.get("reel_name"), key: t.key, heart: next });
     try {
-      let res = await send();
-      if (!res.ok && res.error === "bad_pass") { store.del("reel_pass"); if (await askPass()) res = await send(); }
+      const res = await send();
       if (res.ok) { t.heart = next; t.heartBy = next ? store.get("reel_name") : ""; setStatus(next ? "❤️を付けました。" : "❤️を外しました。"); }
       else setStatus("❤️を保存できませんでした。もう一度押してください。", true);
     } catch(ex) { setStatus("❤️を保存できませんでした。通信を確かめてもう一度押してください。", true); }
@@ -155,12 +121,10 @@ function renderTheme(id){
   }));
   app.querySelectorAll("select[data-st]").forEach(sel => sel.addEventListener("change", async () => {
     const t = th.types.find(x => x.key === sel.dataset.st), prev = t.status, next = sel.value;
-    if (!store.get("reel_pass") && !(await askPass())) { sel.value = prev; return; }
     sel.disabled = true; setStatus("ステータスを保存中…");
-    const send = () => post({ action: "status", pass: store.get("reel_pass"), editor: store.get("reel_name"), key: t.key, status: next });
+    const send = () => post({ action: "status", editor: store.get("reel_name"), key: t.key, status: next });
     try {
-      let res = await send();
-      if (!res.ok && res.error === "bad_pass") { store.del("reel_pass"); if (await askPass()) res = await send(); }
+      const res = await send();
       if (res.ok) {
         Object.assign(t, { status: next, statusAt: res.statusAt, statusBy: store.get("reel_name") });
         setStatus(`「${next}」にしました。ほかの人の画面にも反映されます。`);
@@ -180,14 +144,13 @@ function renderTheme(id){
       if (!lines.length) { err.textContent = "台本が空です。1行以上書いてください。"; err.hidden = false; return; }
       btn.disabled = true; btn.textContent = "保存中…"; err.hidden = true;
       try {
-        const res = await post({ pass: store.get("reel_pass"), editor: store.get("reel_name"), key, title, lines });
+        const res = await post({ editor: store.get("reel_name"), key, title, lines });
         if (res.ok) {
           Object.assign(t, { title, lines, updatedAt: res.updatedAt, updatedBy: store.get("reel_name") });
           editing = null; flush(); setStatus("保存しました。ほかの人の画面にも反映されます。");
           return;
         }
-        if (res.error === "bad_pass") { store.del("reel_pass"); err.textContent = "合言葉が変わったようです。「保存」をもう一度押して合言葉を入れ直してください。"; if (await askPass()) { btn.disabled = false; btn.textContent = "保存"; form.requestSubmit(); return; } }
-        else err.textContent = "保存できませんでした。もう一度押してください。";
+        err.textContent = "保存できませんでした。もう一度押してください。";
       } catch(ex) {
         err.textContent = "保存できませんでした。通信を確かめてもう一度押してください。書いた内容はそのまま残っています。";
       }
@@ -214,7 +177,15 @@ async function load(first){
   }
 }
 
+function nameBox(){
+  const inp = document.getElementById("myname");
+  if (!inp) return;
+  inp.value = store.get("reel_name");
+  inp.addEventListener("input", () => store.set("reel_name", inp.value.trim().slice(0, 30)));
+}
+
 async function start(){
+  nameBox();
   try { DATA = group(await (await fetch("seed.json")).json()); } catch(e) {}
   route(false);
   if (!API) { setStatus("今は閲覧のみです。", true); return; }
