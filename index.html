@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>リール台本 30テーマ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* レイアウト：台本帳。一覧（テーマ×5型のタイトル）→ テーマを開くと5本の台本。1カラム・最大幅760px */
+:root{
+  --bg:#f3f4f6; --paper:#ffffff; --ink:#16181d; --sub:#5b6170; --line:#dfe2e8; --accent:#1f4fd1; --accent-soft:#e6ecfb;
+  --t1:#0f7b6c; --t2:#c2410c; --t3:#7c3aed; --t4:#1f4fd1; --t5:#b4235a;
+  --t1s:#e3f3f0; --t2s:#fcebe1; --t3s:#efe8fd; --t4s:#e6ecfb; --t5s:#fbe6ee;
+  --font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111318; --paper:#1a1d24; --ink:#eceef2; --sub:#9aa1b0; --line:#2c313b; --accent:#8aa8ff; --accent-soft:#1f2740;
+  --t1:#4fd1bd; --t2:#fb9a62; --t3:#b79bff; --t4:#8aa8ff; --t5:#f48fb5;
+  --t1s:#14302c; --t2s:#3a2416; --t3s:#2a2142; --t4s:#1f2740; --t5s:#3a1d29; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111318; --paper:#1a1d24; --ink:#eceef2; --sub:#9aa1b0; --line:#2c313b; --accent:#8aa8ff; --accent-soft:#1f2740;
+  --t1:#4fd1bd; --t2:#fb9a62; --t3:#b79bff; --t4:#8aa8ff; --t5:#f48fb5;
+  --t1s:#14302c; --t2s:#3a2416; --t3s:#2a2142; --t4s:#1f2740; --t5s:#3a1d29; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto}
+header.top{padding-block:28px 12px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--sub);font-weight:500}
+h1{font-size:28px;font-weight:900;line-height:1.3;margin:4px 0 6px;text-wrap:balance}
+.lead{color:var(--sub);font-size:14px;margin:0}
+details.guide{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:16px}
+details.guide>summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.guide>summary::-webkit-details-marker{display:none}
+details.guide>summary::after{content:"開く";font-size:12px;color:var(--accent);font-weight:500;white-space:nowrap;flex-shrink:0}
+details.guide[open]>summary::after{content:"閉じる"}
+.guide-body{padding:0 16px 16px;font-size:14px}
+.guide-body h3{font-size:14px;margin:16px 0 6px}
+.guide-body ul{margin:0;padding-left:1.2em}
+.guide-body li{margin:2px 0}
+.typelist{display:grid;gap:8px}
+.typerow{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.typerow:first-child{border-top:0}
+.typerow p{margin:0;color:var(--sub)}
+.typerow a{color:var(--accent);font-size:13px;word-break:break-all}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;color:var(--tc);background:var(--ts)}
+.b1{--tc:var(--t1);--ts:var(--t1s)}.b2{--tc:var(--t2);--ts:var(--t2s)}.b3{--tc:var(--t3);--ts:var(--t3s)}.b4{--tc:var(--t4);--ts:var(--t4s)}.b5{--tc:var(--t5);--ts:var(--t5s)}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.search{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.search:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--paper);color:var(--sub);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.list{display:grid;gap:10px;margin-top:14px}
+.tcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;text-decoration:none;color:inherit}
+.tcard:hover{border-color:var(--accent)}
+.tcard h2{font-size:18px;margin:0;display:flex;align-items:baseline;gap:10px}
+.tcard .no{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;font-weight:500}
+.tline{display:grid;grid-template-columns:7.5em 1fr;gap:8px;font-size:14px;align-items:baseline}
+.tline span:last-child{min-width:0}
+.empty{color:var(--sub);text-align:center;padding:32px 0}
+mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px}
+
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--accent);text-decoration:none;font-weight:700;padding:16px 0 4px}
+.dhead h2{font-size:26px;font-weight:900;margin:2px 0 4px}
+.scripts{display:grid;gap:14px;margin-top:12px}
+.script{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shead{padding:14px 16px 10px;display:grid;gap:6px;border-bottom:1px solid var(--line)}
+.shead .row1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shead h3{font-size:18px;margin:0;line-height:1.4;text-wrap:balance}
+.meta{margin:0;font-size:13px;color:var(--sub)}
+.meta b{color:var(--ink);font-weight:700}
+.copy{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--sub);padding:4px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.copy.done{color:var(--accent);border-color:var(--accent)}
+.lines{display:grid;padding-block:6px}
+.ln{margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:10px;padding:7px 16px;align-items:baseline}
+.ln:last-child{background:var(--ts)}
+.who{font-size:12px;font-weight:700;color:var(--tc);min-width:0;overflow-wrap:anywhere}
+.say{min-width:0}
+@media (max-width:420px){.ln{grid-template-columns:5em 1fr;gap:8px}}
+.status{margin:10px 0 0;font-size:12px;color:var(--sub)}
+.status.warn{color:var(--t2)}
+.edit-btn{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:4px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.editor{padding:12px 16px 16px;display:grid;gap:10px}
+.editor label{font-size:12px;color:var(--sub);font-weight:700;display:grid;gap:4px}
+.editor input,.editor textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);line-height:1.7}
+.editor textarea{min-height:16em;resize:vertical}
+.editor .hint{font-size:12px;color:var(--sub);margin:0}
+.editor .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.save{font:inherit;font-weight:700;border:0;background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:10px;cursor:pointer}
+.cancel{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--paper);color:var(--sub);padding:10px 16px;border-radius:10px;cursor:pointer}
+.save:disabled{opacity:.5;cursor:default}
+.err{color:var(--t2);font-size:13px;margin:0}
+.upd{font-size:11px;color:var(--sub);margin:0}
+.edited{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.editlink{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:12px 16px;border-radius:12px}
+.editnote{margin:6px 0 0;font-size:12px;color:var(--sub);text-align:center}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.pager a{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;font-weight:700;min-width:0}
+.pager a small{display:block;color:var(--sub);font-weight:500;font-size:12px}
+.pager a.next{text-align:right}
+.foot{color:var(--sub);font-size:12px;margin-top:28px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+:root{color-scheme:light}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:env(safe-area-inset-top,0px)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:16px}
+.modal{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px;width:100%;max-width:420px;display:grid;gap:12px;margin-bottom:env(safe-area-inset-bottom,0px)}
+.modal h3{margin:0;font-size:18px}
+.modal p{margin:0;font-size:13px;color:var(--sub)}
+.modal label{font-size:12px;color:var(--sub);font-weight:700;display:grid;gap:4px}
+.modal input{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+@media (min-width:600px){.modal-bg{align-items:center}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">@takeru_iwasaki ・ インスタリール</div>
+    <h1>リール台本 30テーマ</h1>
+    <p class="lead">1テーマを5つの型で書いた粗い台本です。全150本。各台本の「編集」から直接書き換えられます。保存すると全員の画面に反映されます（編集には合言葉が必要です）。</p>
+    <p class="status" id="status" role="status">台本を読み込んでいます…</p>
+
+    <details class="guide" id="guide">
+      <summary>手直しの前に読むこと（5つの型と作り方）</summary>
+      <div class="guide-body">
+        <h3>5つの型</h3>
+        <div class="typelist">
+          <div class="typerow"><span class="badge b1">型1 一人芝居</span><p>架空の相手との対話。相手は声だけで画面に出ない。演者の目線は相手がいる想定の画面外。カメラ目線ではない。相手のセリフは別撮り音声。<br><a href="https://www.instagram.com/reel/DgABR-RByBe/" target="_blank" rel="noopener">参考リール</a></p></div>
+          <div class="typerow"><span class="badge b2">型2 カメラ目線</span><p>カメラ＝視聴者。自分に言われているような疑似体験。演者が一人で喋り切る。視聴者の返事を「間」で待つ内容はNG。</p></div>
+          <div class="typerow"><span class="badge b3">型3 二人芝居</span><p>一人二役。役ごとに別撮りして、編集でカットバックして二人いるように見せる。<br><a href="https://www.instagram.com/reel/Dft_xT5hq-L/" target="_blank" rel="noopener">参考リール</a></p></div>
+          <div class="typerow"><span class="badge b4">型4 オムニバス</span><p>場面をテロップで区切って並べ、それぞれにリアクション。数字上いちばん伸びやすい型。<br><a href="https://www.instagram.com/reel/Df4S6EdhHVw/" target="_blank" rel="noopener">参考リール</a></p></div>
+          <div class="typerow"><span class="badge b5">型5 演じ分け</span><p>同じ一言を場面別に言い分ける。セリフは固定、変えるのは言い方と表情だけ。</p></div>
+        </div>
+        <h3>全部の型に共通</h3>
+        <ul>
+          <li><b>尻上がり</b>：序盤は普通、後半ほど強く、最後の行がいちばん強い。嘘や矛盾は少しずつ剥がれて最後に全部バレる</li>
+          <li>オチにタイトルを回収するキメ台詞は入れない</li>
+          <li>各台本の最後の行（色つき）がオチ</li>
+        </ul>
+        <h3>型ごとのコツ</h3>
+        <ul>
+          <li><b>型1</b>：核（例：英語ができると嘘をついている）が尻上がりにバレていく構成にする</li>
+          <li><b>型2</b>：矛盾をセリフで説明しない。最後に間接的な一言で矛盾を見せる</li>
+          <li><b>型3</b>：ボケ役は「変わった目的」を持つ人。道中でおかしなことを言い、最後に目的がバレる</li>
+          <li><b>型4</b>：序盤の回答は普通、後半ほど斜め上（でも辻褄は合う）。キャラは一発で伝わるものに</li>
+          <li><b>型5</b>：後半ほど極端な状況に</li>
+        </ul>
+      </div>
+    </details>
+  </header>
+
+  <main id="app"><p class="empty">台本を読み込んでいます…</p></main>
+  <p class="foot">2026-11-26 作成 ・ 粗い台本（手直し前提）</p>
+</div>
+
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
