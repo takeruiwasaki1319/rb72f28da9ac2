@@ -114,6 +114,10 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
 .stsel select:disabled{opacity:.6;cursor:default}
 .st0 select{border-color:var(--line)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.heart{font:inherit;font-size:15px;line-height:1;border:1px solid var(--line);background:transparent;padding:4px 8px;border-radius:8px;cursor:pointer}
+.heart[aria-pressed="true"]{border-color:var(--t5);background:var(--t5s)}
+.heart:disabled{opacity:.6;cursor:default}
+.hmark{margin-right:4px;font-size:13px}
 .foot{color:var(--sub);font-size:12px;margin-top:28px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -137,7 +141,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}
   <header class="top">
     <div class="eyebrow">@takeru_iwasaki ・ インスタリール</div>
     <h1>リール台本 30テーマ</h1>
-    <p class="lead">1テーマを5つの型で書いた粗い台本です。全150本。各台本の「編集」から直接書き換えられます。ステータス（修正前・いわさき修正済み・しむら修正済み・撮影済み）は台本ごとに選べます。保存すると全員の画面に反映されます（編集には合言葉が必要です）。</p>
+    <p class="lead">1テーマを5つの型で書いた粗い台本です。全150本。各台本の「編集」から直接書き換えられます。ステータス（修正前・いわさき修正済み・しむら修正済み・撮影済み）は台本ごとに選べます。気に入った台本には❤️も付けられます（ステータスとは別）。保存すると全員の画面に反映されます（編集には合言葉が必要です）。</p>
     <p class="status" id="status" role="status">台本を読み込んでいます…</p>
 
     <details class="guide" id="guide">
@@ -174,7 +178,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}
 </div>
 
 
-<script src="config.js?v=1795883549"></script>
-<script src="app.js?v=1795883549"></script>
+<script src="config.js?v=1795883712"></script>
+<script src="app.js?v=1795883712"></script>
 </body>
 </html>
