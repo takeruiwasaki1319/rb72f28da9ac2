@@ -1,7 +1,9 @@
 const TYPES = {1:"一人芝居",2:"カメラ目線",3:"二人芝居",4:"オムニバス",5:"演じ分け"};
 const ORDER = [4,1,2,3,5];
+const STATUSES = ["修正前","いわさき修正済み","しむら修正済み","撮影済み"];
+const stClass = st => "st" + Math.max(0, STATUSES.indexOf(st));
 const API = (window.REEL_CONFIG && window.REEL_CONFIG.api) || "";
-let DATA = [], filterType = 0, query = "", editing = null, pending = false, online = false;
+let DATA = [], filterType = 0, filterStatus = "", query = "", editing = null, pending = false, online = false;
 const app = document.getElementById("app"), statusEl = document.getElementById("status");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hl = s => { const e = esc(s); if (!query) return e; const q = esc(query).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); return e.replace(new RegExp(q,"g"), m => `<mark>${m}</mark>`); };
@@ -20,7 +22,7 @@ function group(rows){
   rows.forEach(d => {
     if (!d || !d.themeId) return;
     if (!map.has(d.themeId)) map.set(d.themeId, { id: d.themeId, no: d.themeNo, theme: d.theme, types: [] });
-    map.get(d.themeId).types.push({ key: d.key, n: d.n, title: d.title || "", lines: Array.isArray(d.lines) ? d.lines : [], updatedAt: d.updatedAt, updatedBy: d.updatedBy });
+    map.get(d.themeId).types.push({ key: d.key, n: d.n, title: d.title || "", lines: Array.isArray(d.lines) ? d.lines : [], updatedAt: d.updatedAt, updatedBy: d.updatedBy, status: STATUSES.includes(d.status) ? d.status : "修正前", statusBy: d.statusBy || "", statusAt: d.statusAt || "" });
   });
   const out = [...map.values()].sort((a, b) => a.no - b.no);
   out.forEach(th => th.types.sort((a, b) => ORDER.indexOf(a.n) - ORDER.indexOf(b.n)));
@@ -29,19 +31,22 @@ function group(rows){
 
 function renderHome(){
   const typeChips = [0,...ORDER].map(n => `<button class="chip" type="button" data-type="${n}" aria-pressed="${filterType===n}">${n? "型"+n+" "+TYPES[n] : "すべて"}</button>`).join("");
-  let html = `<div class="bar"><input id="q" class="search" type="search" placeholder="テーマ・セリフで探す" value="${esc(query)}" aria-label="テーマ・セリフで探す"><div class="chips" role="group" aria-label="型で絞る">${typeChips}</div></div><div class="list">`;
+  const all = DATA.flatMap(th => th.types);
+  const stChips = ["", ...STATUSES].map(st => `<button class="chip schip" type="button" data-st="${esc(st)}" aria-pressed="${filterStatus===st}">${st || "全ステータス"} <span class="cnt">${st ? all.filter(t => t.status===st).length : all.length}</span></button>`).join("");
+  let html = `<div class="bar"><input id="q" class="search" type="search" placeholder="テーマ・セリフで探す" value="${esc(query)}" aria-label="テーマ・セリフで探す"><div class="chips" role="group" aria-label="型で絞る">${typeChips}</div><div class="chips" role="group" aria-label="ステータスで絞る">${stChips}</div></div><div class="list">`;
   let count = 0;
   DATA.forEach((th, i) => {
-    const ts = th.types.filter(t => (!filterType || t.n===filterType) && matches(th, t));
+    const ts = th.types.filter(t => (!filterType || t.n===filterType) && (!filterStatus || t.status===filterStatus) && matches(th, t));
     if (!ts.length) return;
     count++;
     html += `<a class="tcard" href="#${esc(th.id)}"><h2><span class="no">${String(i+1).padStart(2,"0")}</span>${hl(th.theme)}</h2>` +
-      ts.map(t => `<div class="tline"><span><span class="badge b${t.n}">型${t.n} ${TYPES[t.n]}</span></span><span>${hl(t.title)}${t.updatedAt ? '<span class="edited">編集済み</span>' : ""}</span></div>`).join("") + `</a>`;
+      ts.map(t => `<div class="tline"><span><span class="badge b${t.n}">型${t.n} ${TYPES[t.n]}</span></span><span><span class="stpill ${stClass(t.status)}">${esc(t.status)}</span>${hl(t.title)}</span></div>`).join("") + `</a>`;
   });
-  html += count ? "</div>" : `</div><p class="empty">「${esc(query)}」に当てはまる台本はありません</p>`;
+  html += count ? "</div>" : `</div><p class="empty">当てはまる台本はありません</p>`;
   app.innerHTML = html;
   document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim(); const pos = e.target.selectionStart; renderHome(); const nq = document.getElementById("q"); nq.focus(); nq.setSelectionRange(pos,pos); });
-  app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { filterType = +b.dataset.type; renderHome(); }));
+  app.querySelectorAll(".chip:not(.schip)").forEach(b => b.addEventListener("click", () => { filterType = +b.dataset.type; renderHome(); }));
+  app.querySelectorAll(".schip").forEach(b => b.addEventListener("click", () => { filterStatus = b.dataset.st; renderHome(); }));
 }
 
 function scriptHTML(th, t){
@@ -50,6 +55,9 @@ function scriptHTML(th, t){
     (online && editing !== key ? `<button class="edit-btn" type="button" data-edit="${esc(key)}">編集</button>` : "") +
     `<button class="copy" type="button" data-n="${t.n}">コピー</button></span></div>` +
     (editing === key ? "" : `<h3>${esc(t.title)}</h3>`) +
+    `<div class="strow"><label class="stsel ${stClass(t.status)}"><span class="vh">ステータス</span><select data-st="${esc(key)}" ${online ? "" : "disabled"} aria-label="ステータス">` +
+      STATUSES.map(st => `<option${st===t.status ? " selected" : ""}>${st}</option>`).join("") + `</select></label>` +
+      (t.statusAt ? `<span class="upd">${fmt(t.statusAt)}${t.statusBy ? "・" + esc(t.statusBy) : ""} に変更</span>` : "") + `</div>` +
     (t.updatedAt ? `<p class="upd">最終更新 ${fmt(t.updatedAt)}${t.updatedBy ? "・" + esc(t.updatedBy) : ""}</p>` : "") + `</div>`;
   if (editing === key){
     return `<section class="script b${t.n}">${head}<form class="editor" data-key="${esc(key)}">
@@ -128,6 +136,21 @@ function renderTheme(id){
     if (!store.get("reel_pass") && !(await askPass())) return;
     editing = b.dataset.edit; renderTheme(id);
     const ta = document.getElementById("body-" + editing); if (ta) ta.focus();
+  }));
+  app.querySelectorAll("select[data-st]").forEach(sel => sel.addEventListener("change", async () => {
+    const t = th.types.find(x => x.key === sel.dataset.st), prev = t.status, next = sel.value;
+    if (!store.get("reel_pass") && !(await askPass())) { sel.value = prev; return; }
+    sel.disabled = true; setStatus("ステータスを保存中…");
+    const send = () => post({ action: "status", pass: store.get("reel_pass"), editor: store.get("reel_name"), key: t.key, status: next });
+    try {
+      let res = await send();
+      if (!res.ok && res.error === "bad_pass") { store.del("reel_pass"); if (await askPass()) res = await send(); }
+      if (res.ok) {
+        Object.assign(t, { status: next, statusAt: res.statusAt, statusBy: store.get("reel_name") });
+        setStatus(`「${next}」にしました。ほかの人の画面にも反映されます。`);
+      } else { t.status = prev; setStatus("ステータスを保存できませんでした。もう一度選んでください。", true); }
+    } catch(ex) { t.status = prev; setStatus("ステータスを保存できませんでした。通信を確かめてもう一度選んでください。", true); }
+    if (!editing) route(false); else { sel.disabled = false; sel.value = t.status; }
   }));
   const form = app.querySelector("form.editor");
   if (form){

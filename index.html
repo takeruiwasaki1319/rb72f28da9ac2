@@ -105,6 +105,15 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
 .pager a{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;font-weight:700;min-width:0}
 .pager a small{display:block;color:var(--sub);font-weight:500;font-size:12px}
 .pager a.next{text-align:right}
+.stpill{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:999px;margin-right:6px;white-space:nowrap;color:var(--sc);background:var(--ss);vertical-align:1px}
+.st0{--sc:var(--sub);--ss:var(--bg)}.st1{--sc:var(--t4);--ss:var(--t4s)}.st2{--sc:var(--t3);--ss:var(--t3s)}.st3{--sc:var(--t1);--ss:var(--t1s)}
+.cnt{font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.strow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stsel select{font:inherit;font-size:14px;font-weight:700;color:var(--sc);background:var(--ss);border:1px solid var(--sc);border-radius:8px;padding:5px 28px 5px 10px;appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.stsel select:disabled{opacity:.6;cursor:default}
+.st0 select{border-color:var(--line)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .foot{color:var(--sub);font-size:12px;margin-top:28px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -128,7 +137,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}
   <header class="top">
     <div class="eyebrow">@takeru_iwasaki ・ インスタリール</div>
     <h1>リール台本 30テーマ</h1>
-    <p class="lead">1テーマを5つの型で書いた粗い台本です。全150本。各台本の「編集」から直接書き換えられます。保存すると全員の画面に反映されます（編集には合言葉が必要です）。</p>
+    <p class="lead">1テーマを5つの型で書いた粗い台本です。全150本。各台本の「編集」から直接書き換えられます。ステータス（修正前・いわさき修正済み・しむら修正済み・撮影済み）は台本ごとに選べます。保存すると全員の画面に反映されます（編集には合言葉が必要です）。</p>
     <p class="status" id="status" role="status">台本を読み込んでいます…</p>
 
     <details class="guide" id="guide">
@@ -165,7 +174,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}
 </div>
 
 
-<script src="config.js?v=1795843634"></script>
-<script src="app.js?v=1795843634"></script>
+<script src="config.js?v=1795883549"></script>
+<script src="app.js?v=1795883549"></script>
 </body>
 </html>
